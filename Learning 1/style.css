@@ -199,15 +199,28 @@ section:last-child {
 }
 section h2 {
   color: #4f8ef7;
-  font-size: 1.6rem;
-  margin-bottom: 12px;
-  border-left: 4px solid #4f8ef7;
-  padding-left: 12px;
-  font-weight: 700;
+  font-size: 3rem;
+  margin-bottom: 18px;
+  font-weight: 900;
   text-align: center;
   border-left: none;
   padding-left: 0;
+  letter-spacing: 1px;
 }
+
+@media (max-width: 700px) {
+  section h2 {
+    font-size: 2.4rem;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  section h2 {
+    font-size: 2rem;
+  }
+}
+
 section p,
 section ul {
   font-size: 1.08rem;
@@ -239,6 +252,41 @@ ul {
 }
 .contact-list a:hover {
   color: #4f8ef7;
+}
+
+/* --- Styling Tambahan untuk Home Section --- */
+#home .intro {
+  background-color: #f8f9fd;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+#home .intro p {
+  margin-bottom: 12px;
+}
+
+#home .home-reference ul {
+  list-style-type: square;
+  padding-left: 24px;
+}
+
+#home .home-reference li {
+  margin-bottom: 10px;
+}
+
+#home .home-reference a {
+  color: #4f8ef7;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+#home .home-reference a:hover {
+  text-decoration: underline;
+  color: #2c5dd8;
 }
 
 /* Foto Profil di Header */
