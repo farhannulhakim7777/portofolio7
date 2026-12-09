@@ -1,17 +1,39 @@
-const navToggle = document.querySelector('.nav-toggle');
-      const navUl = document.querySelector('nav ul');
+(() => {
+  const navToggle = document.querySelector(".nav-toggle");
+  const navMenu = document.querySelector("#primary-menu");
 
-      navToggle.addEventListener('click', () => {
-        navUl.classList.toggle('nav-open');
-        navToggle.classList.toggle('active');
-      });
+  if (navToggle && navMenu) {
+    const closeMenu = () => {
+      navMenu.classList.remove("nav-open");
+      navToggle.classList.remove("active");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Buka navigasi");
+    };
 
-      // Optional: close menu when link clicked (mobile UX)
-      document.querySelectorAll('nav ul li a').forEach(link => {
-        link.addEventListener('click', () => {
-          if(window.innerWidth <= 700){
-            navUl.classList.remove('nav-open');
-            navToggle.classList.remove('active');
-          }
-        });
-      });
+    navToggle.addEventListener("click", () => {
+      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "Buka navigasi" : "Tutup navigasi");
+      navMenu.classList.toggle("nav-open", !isOpen);
+      navToggle.classList.toggle("active", !isOpen);
+    });
+
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+        navToggle.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 700) closeMenu();
+    });
+  }
+
+  const yearElement = document.querySelector("#current-year");
+  if (yearElement) yearElement.textContent = new Date().getFullYear();
+})();
